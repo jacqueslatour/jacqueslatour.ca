@@ -1,0 +1,51 @@
+{
+  "_notice": [
+    "=========================================================================",
+    " TrustDID(TM) - Digital Document Verification Manifest",
+    " Copyright (c) 2026 TrustDID Solutions Inc. All rights reserved.",
+    " PATENT PENDING",
+    "=========================================================================",
+    "",
+    " This .vrfy file is a cryptographic proof of authenticity and integrity",
+    " for the accompanying document.",
+    "",
+    " To verify this document, download the TrustDID verification toolkit:",
+    "     https://trustdid.ca",
+    "",
+    " TrustDID builds cryptographic document authentication and verification",
+    " systems that combine Decentralized Identifiers (DIDs), DNS anchoring,",
+    " and trust registry authorization. Our patent-pending architecture",
+    " answers two questions separately - is the document authentic, and is",
+    " the signer trusted - enabling organizations to establish verifiable",
+    " digital trust without centralized certificate authorities.",
+    "",
+    " This notice is informational and is not covered by the signature.",
+    "========================================================================="
+  ],
+  "version": "2.0",
+  "type": "VerifiableDocumentSignature",
+  "did": "did:web:jacqueslatour.ca:public:jacques",
+  "payload": {
+    "did": "did:web:jacqueslatour.ca:public:jacques",
+    "documentHash": "7aebbccfb88b640bf672d3424086baa6c123813151bcbd1e86715060d33ad9e0",
+    "hashAlgorithm": "SHA-256",
+    "timestamp": "2026-12-02T13:23:15.255975Z",
+    "fileName": "did.json",
+    "fileSize": 3278,
+    "mimeType": "application/json"
+  },
+  "proof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-12-02T13:23:15.255975Z",
+    "verificationMethod": "did:web:jacqueslatour.ca:public:jacques#jacques",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "GH+2ajWwXeW9RB5JD40Xfopu7Ai7LEJS2+iZbcPr+iwjUzXcGxKtISxAgDf7gTprNkAsFRXRGUbeneQAzVHdAg=="
+  },
+  "manifestProof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-12-02T13:23:15.255975Z",
+    "verificationMethod": "did:web:jacqueslatour.ca:public:jacques#jacques",
+    "proofPurpose": "authentication",
+    "proofValue": "lXASf69jQR2k/ZG2XOrpeVury3FNXtcBPvb3vIg/kNBHeWErqKxwn1hMhYChcIY4IoeZITZCuUf85Lj+eX7sAg=="
+  }
+}

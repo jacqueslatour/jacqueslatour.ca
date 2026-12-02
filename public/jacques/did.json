@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1",
+    "https://w3id.org/security/suites/x25519-2020/v1",
+    "https://w3id.org/security/suites/multikey-2021/v1"
+  ],
+  "id": "did:web:jacqueslatour.ca:public:jacques",
+  "verificationMethod": [
+    {
+      "id": "did:web:jacqueslatour.ca:public:jacques#jacques",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6MkuyHpijAatvqKaksU6z23LW2Rag7kn8BGdQSwqXEiNKH5",
+      "created": "2026-12-02T13:23:15Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:jacques#jacques-pq",
+      "type": "Multikey",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z4sdjjeHt18wLHcLGbtY3Q1jC7aiD34GmDhLzixZD3SbFhnETSP3PP9Swk5bjbUV5arv8MU6FsJoZp7HqWrXACa3CYVpPBfHKLTyZp5FiaFYSZLX3J627oiXW6h87za9VBLAYM8CjTHfQo2hnBmJLr4DKiq4zPtrh6BUdn5wUTTWaLrzUHZ8qbkMTJmtHRADECYM6FvnELFXuDtG6Ma8YVnkEFiS6gYLMt69R7rFaWQ29eSmgTDN8N5ZA1FKc2PQhXM3ay9v1ZvfM2DooVyV4BFjDbehWGGkDa5LWH7gzcUTEB6yNfEYLjAnj62yGi1zyLV6u5FhQ9VvNXPFYdLU1pEtdWngRDr6aQ4m8YAfugxdacx6su4FoaNe8QDzTjPLzcqbZabqnGqQfBjdcCDZ1xCRwVR2LuBJ4Ffq3jPbBzNmCygT9JTxkEQkeQiZAZveDakn3HQgkzJdJeAQDecmfzTycRahtRmBcDkPxwT84GwB1GQwJGEwNtAp22aYhtpmDML72NEh2SSL4ML5sg2YUXVfoWXeuxQmKZNc5NAbLNo9gPRv8uApUgdTh3xNkjVssuWuhxCMMWYw7UsXgCQjthtbv6tzc7RXjMHTPME4fWSErWTAZ9kfmqYmyos2FSMnpEU8zB9FMrg6eDFfduXSHPB48BRHnyx6o7Va9wwWeAXwXvsGZcm1E6KkewMoCYh8Aqrt9KUhiMJfENRqZxQzTeXDKdA8uM1vtHj7s6ojmuBdxCYCc2MN4nVaQRWTCKgLZvCaQkQ5quZB7iFhJy6GCtxCog1fiA8qUV9hzxjEcdNFPiCPopQzjoBiGPTrVh3A8V8NotPfTtRkyM3kxvSRTCQUwJxnvd96nA7GcbRWQGnmHU7wboprfYXLgd7ttp9Gn8Vh4mzkHvNBBkQeEmPZX3yVTQ2tFNE8gML6buwTSvS5GJdp57Fxee2n6nq6EQHKgKgRB7os7gaz8h5FNNWyPFzLVtm6RM7XA3a5V3QbKwPRmTcsqGLxjqpRiThtrL8AXvnAnu6V4X6nQgyyKqsnNNEvwdQmntC5cfgWWXrnjJXACVnQkaMyrSruyugn3gj81tfkTYGSGw9WnysMFGQjNFWwMcXPhVmeMEsdtM9PvADXoc57xRCJf8VD5u17ApKGcs2CqKUhmhNKr1ZbaWiDZa4f5R4AR5LMSJGEL1WZL3zBdbHqaEXjL11gjsLrCyW3zE1VL7fNc5sm3hNdcqAzFd2RhjUQ5DRucSNTLhktSYmpL3ogeor4smH5qyy1mCZXLRWeY6FmYeciiXyxB2byhAaaBDTRDDjaq9oqt5JpsovxV4ZmGMujFZkHSntY8jj4X38s495rEGuJrHnKhyy5FMGLMT7rPVdpmp7zrTDQ6sS5wcUvee1KnPV2tWjTEPJm3nFCFT8Ti7cKvxjxAR4A5YXSMArowgCa9nj7XSK6buKnHgGAYDtrH5VpYBhfHGDwXSs9k1fSYnuxXhKqWKt16RxoRCxvVxm5FY6dE6N3QgZeznowyMmmQXoQArbwhPxg46n9shUp5ciRYVtuRzoK6fdFPL6jg8x3d8DYMo7akU5hrVKrXcfh6vWNqmMVH7SM89KzNx921741mSH81dh4AwdtBNyVxhs4ymgAwKhK1mgWtDhZoVtsh9DGaf6rhd5GqVRbCxbezVnxUHb47dJMdRVkdNByeAyrvXVSZnzrya9GWaP6ngCFyQrxUbtULXHX7s8MiWeCf9pqJuM3K4ybqUPtAPSA1gYBMDNw6jEXCmhtBQFnBWoCy9i9qanH4hykznSY",
+      "created": "2026-12-02T13:23:15Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:jacques#jacques-encrypt",
+      "type": "X25519KeyAgreementKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6LSjBtnTi8SXEey7gUrPvPWy7QqmmENaa4jtKGcxEC2fejZ",
+      "created": "2026-12-02T13:23:15Z"
+    }
+  ],
+  "authentication": [
+    "did:web:jacqueslatour.ca:public:jacques#jacques",
+    "did:web:jacqueslatour.ca:public:jacques#jacques-pq"
+  ],
+  "assertionMethod": [
+    "did:web:jacqueslatour.ca:public:jacques#jacques",
+    "did:web:jacqueslatour.ca:public:jacques#jacques-pq"
+  ],
+  "keyAgreement": [
+    "did:web:jacqueslatour.ca:public:jacques#jacques-encrypt"
+  ]
+}
