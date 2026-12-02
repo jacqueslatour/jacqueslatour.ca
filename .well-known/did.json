@@ -11,22 +11,22 @@
       "id": "did:web:jacqueslatour.ca#active",
       "type": "Ed25519VerificationKey2020",
       "controller": "did:web:jacqueslatour.ca",
-      "publicKeyMultibase": "z3XdwxgylPmdMRMfstiLJQBKaBkqUIYrafdUhRDJXY3o",
-      "created": "2026-04-08T23:41:40Z"
+      "publicKeyMultibase": "z6MkqWkBArEUzxdN7sNVHsrfEMLbE34EgQsvxRiNfQk4shzB",
+      "created": "2026-09-09T02:37:17Z"
     },
     {
       "id": "did:web:jacqueslatour.ca#active-pq",
       "type": "Multikey",
       "controller": "did:web:jacqueslatour.ca",
-      "publicKeyMultibase": "uhyRnqloXPKT4monCgTJVqTBUGW52o9TVU0I90EjsXJZlWoTJf6e911G3i1V0hVooK9b-OpCG_LcbVqTBn1Zd9kgKipLmlptnfxbqV9iSwKT7CAfEQOZrMjpjhmILg0wBIeLYoaFxPlq1XQpUpnKk9_PNHy3bELDQaC4hWC_VnX-MxtIwpD_dzUbzotlqLVYgM35bjqKXU6SzWHFs68YZ_UnIPC-cmgNjnrcaBMW7wZVEGi9pn7pl9sML74lkxesrwRJH0y6wvmh6u3xf4iim9rMa9Duon5P2c8VE-wO1cSdIX_tVmwwXRRFjURIBGUBECnWpEgipnDN-RyuCRqxTkNjWlvHW3BoXJzdmgXsEDCs-RKpbq4Z5WZ2szsF0TNF_87aB9RFwJvGQYqKqnkw5FeVf2gRw81mRqNY2MbV0PcNJDyO2LpddJ0oyhWZHoywi2Rb7z_tJkYQ3stq1sG5olX-kisWqZmje8iT2dfR_Q9zeNimyuDuWkvD5ZgNA_KPzkf8GO_4LFG_saObq_E34dUG13roQFtzmhHAgT4DsWaJeAAaKN-tdBZi5OzXDJarbwPD6wMS0gEr5-TYCEgt0hCWJPEw6k_VNx96dhPr1mucgLGXRuAzn8nkyyRyWyArb9ylb32UCmNJEqNp8wgwSkQEyV0TUFGxrsD0BBoLVoH9082xYj3-tAK0uyRqDMvIJC9TsUgcEdwT9bd7VEvQXM2mmpc8u7n6NTy03lqI0PbM8PLNSuyyr6R2xfh9bVKkaIs8f6whivupSGU-fVjZOywAuK0hg6Xc6Qy2Lks5_FfBwse0kMq0lqgLVk7_ZzbViTCbZIMlbvkSvTMMZEOyPzVzZ5dZ6xEG-5Tu8prqbBxOTvABVMi6jgbbDWMXND8hQp0IFbHDm9HrhWzfJXZE97Lk6FUxN7Y8Ws6-dt406brV9GRoXRrdY3YrIXUILywdzG9T3Unu6PmBj_4Q8bMRf_l9dBBqnRRHR1Ool1IcQIXlfELHlnhzWxX1DIARP9PQaP4-GkBC_WB2rg9-SweVmc5--n6fuCuO-Rc9tcqrb-CbfGqMipI3T3nkoPaWrqsm3qX15wHAtekE5bpF4gMUlZbja0kC3nSa_SGjYIXFtozjWzJ8xHIzhiusvV4FKymX16Ksk_3pL3diClsVitJU-bT9fE6-T2qX0hdhJPVvOzz9NdwnWMOK5PqmqG0wDcCPDKLuwe6rzYTE02bTdf7pfLvS7ScV7LZ70qplcyu-8zWqeAkojOuIOhu4mS4P8zFihbYkapqWyOtM1G1ry4OSkWWMv87LBIJraoifR1iSnIZC6CySZbtXvfVpR4zME1SQoqYN5Gu36oXFO251FpdOK7HgN2HZjKGMbzQzbMM3YXN5TrwchqtdxNiIKtiacczWSAHaZGwzbBkqDxbK8-4ckCZg936dE0NXOXd44H1Hqgappel90ORApV23xm04VvMZ2HGzOfSIDp2Go4NO2rE6XYMY8EFKhFQTE2Wu_mxA1ioMroWl8fTaB-tO5LEWBXj5XV2mNplrRhKXLcq_cDtN0_EUmDGa1vchPf3UCP1IILj-9u7o4WOX29KMnRWV4KRcA9UwJFutqzfv-tYYO6rvrMadsZkknLvpNY_P2cjtL2rSea3HxUdZW6caqyKmhn4yb_TSKyxvs-YJh_5rYmnTKq-vBu1xWtX0Z5p5U6_5MoH-ClLWD1f17amYbvnKsY56r632kiV_yepsDbQZD_4LqNhch",
-      "created": "2026-04-08T23:41:40Z"
+      "publicKeyMultibase": "z4sdrrga6soCGbp6MCGwjHyEph9NPjrweSrUeQiij8skgNgNfLWd9EjBNXmqGt2QvsVMZgBxKKxcKgBEgHDdmxomb4JvyouAr5zjKD3LewvgRvJwH6mGuX8esh4b83HP63weciV1V3eomymn2QNBxVNi9QzhnhXTmgo8PRvbgATxWLxQBHy1pnZmS1rdUxoLcXxM3F8L3Q6xk4Gdi3YWiS3S7PHYN85yhmTtzeiA2n2ANoexF5ZMpyYypg39ShcQ9FAx6EGFsxqbRu3iHBEFtZWhefqqqeP587VjibQKqPRBdCvBtPTfDCiHrCAA4uh4g2HHYsLxPiehJMEYSca2xg4JymL24ggfQsZL3rxQqabTENRAqJfaM5msqk6opq1Hjqv4oP1ERj8MVB6dUjHCZxjyhKRdcctfQ9MQC5DQMjSgbx3NQQiTgXBTK3RMcMFHbqPDXR5CQfaSJuY6gmJSGTr6gVruy3KhSmXAGnExotyBnM1jk14mLoBZdsQCYzuXikTjTioRPn8riPVts1Qff2RdQ14VG5eUePtGowZkLQjjZkfEaCdf9Y5cqqtBvw7xyJYPuMJv8joVigjuR1pkAzxwQfHG7f7UwiszdcmGY2S1Lz23mpjpApokbzJRVMfQLua8foT3GRJq9F4wJLqNdxDDcc51WZZLeDrcEmv9jw3U16uginWZKMoaWX5mpKwTAmUi6hWREjMYVorq9sLsPpyLCkZLbHUiwqo3CofXH17uzPAbC8RdNNiBy1MCL3grJRYcNZAV6Ztop7f2AiNgmkjfXHkrY8PVhT9KA13B1x9j4TZcpTwdyuB4J6DbkknrzEHHaEvhg7WqHAYMBe1rkTsNNep3Do8zdhautEizPULaEdJvSy6gYb8RT2ugcd2DL1W1HoHAyNTuoV19BJm42NurAXoAvy3zdfNq9588exXdCGD4stMiXJJKwjTGn2BXpTUD18oxbQYs2rKo4XaeA9GBadrojRJZMAotggKc4KW5rmWWrbrwow9u1M13GPpLFiuZdMFbmn4JmxXF2g1HDDfar9ZjCibEorJhzjmtZVPXcRLxZSLNeXGXm8WsBaACb3C8SjnW2QT7agm8rRCDAxNsHkoFJrU5jeyknztPKdcVmruK9rLT4qSDgHHQzYpxi4fAz5sGsfD8PKtcuf1woNmDqDY7Uart6BVsR99u8Jg6qMpMoHhtgAdzyffpnM2aRAwTBCVShrK1fNhi2tSgBUbCDSr6gW6y85FrXtDxA931bWWFJGHxPqUGuuzUjecVePug55wDaaHafd1FToQr8W7orTtLzfgM7FwHS8wNuGgrn9CyFGCjssJwsWdmb8bJui6L1uoFrCiU52d8JgNfpvsDvyF9n1WjeFgYK4nbXw6mWgjoq7fmJVQDo3DgQj6z8uckwppyMi5N4BxMHkAXzgxtP398H3ZZheetf1WQJsQucr17GoS49BF9Efsgt5J9QQ3gtwZXXd6imMUDAPj3Rx7t42igXfpa7CHwsLdXjv7k8GggDQA6mzecNyZv3E8nmH7M8nX3P2Kyatqn6SyK49DXQpuAKFvisNPH438Q1uzpF8npbQJaBouB7Kvxczp5p9RrKNd5BFSaAXnbxpfMF8oPR3naF119pvjpM7ssvy5MHS6Y8vkr7AqqQDpW7GBHhzEM3EbPfcrwRYWjrCQNFWXUuXtWDyo1hoQToDkwMzaYtzmZYz7eTA5faMF4ZrTTQBJ8h52LRKFwctrLvUVGooZjCMN1N1RRrc2x94P8qc1iX6bo9HYhWbeiZnWGWn7Rm3JV",
+      "created": "2026-09-09T02:37:17Z"
     },
     {
       "id": "did:web:jacqueslatour.ca#active-encrypt",
       "type": "X25519KeyAgreementKey2020",
       "controller": "did:web:jacqueslatour.ca",
-      "publicKeyMultibase": "zuptGdPgPTsqT_KFmo17iP3ei44BN_CXTgmMZtq9PZG8",
-      "created": "2026-04-08T23:41:40Z"
+      "publicKeyMultibase": "z6LSpJNp8fD7D8Qn46WnBd6jzk34PkBPth3M3DMwCxQxgZZb",
+      "created": "2026-09-09T02:37:17Z"
     }
   ],
   "authentication": [
@@ -44,8 +44,12 @@
     {
       "id": "did:web:jacqueslatour.ca#trustregistry",
       "type": "TrustRegistry",
-      "serviceEndpoint": "did:web:suppliers.trustregistry.nborbit.ca",
-      "apiUrl": "https://suppliersapi.trustregistry.nborbit.ca"
+      "serviceEndpoint": "did:web:agents.trust-registry.trustdid.ca"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca#trustregistry-gc-suppliers",
+      "type": "TrustRegistry",
+      "serviceEndpoint": "did:web:gc-suppliers.trust-registry.trustdid.ca"
     }
   ],
   "dnsSecAnchor": {

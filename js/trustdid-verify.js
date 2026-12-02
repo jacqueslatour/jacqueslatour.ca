@@ -144,6 +144,22 @@
     '  cursor: pointer; padding: 0.15rem 0.35rem; line-height: 1;',
     '}',
     '.tdv-popover__close:hover { color: var(--tdv-ink); }',
+    '.tdv-trust__headline {',
+    '  display: flex; align-items: center; gap: 0.45rem;',
+    '  font-weight: 600; font-size: 0.85rem; margin-bottom: 0.1rem;',
+    '}',
+    '.tdv-trust__dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex-shrink: 0; }',
+    '.tdv-trust__axes { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0.15rem; }',
+    '.tdv-trust__axis {',
+    '  display: flex; flex-direction: column; gap: 0.08rem;',
+    '  padding: 0.3rem 0.5rem; border: 1px solid var(--tdv-rule);',
+    '  border-radius: 5px; background: rgba(0,0,0,0.02);',
+    '}',
+    '.tdv-trust__axis-k {',
+    '  font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em;',
+    '  color: var(--tdv-muted);',
+    '}',
+    '.tdv-trust__axis-v { font-size: 0.78rem; font-weight: 600; color: var(--tdv-ink); }',
     ''
   ].join('\n');
 
@@ -201,6 +217,7 @@
     invalid_manifest:       'Signature file invalid',
     missing_manifest_proof: 'Signature missing',
     manifest_integrity_failed: 'Signature file has been altered',
+    document_integrity_failed: 'Document has been modified since signing',
     manifest_proof_mismatch:'Signature hash mismatch',
     did_fetch_error:        'Could not resolve signer identity',
     did_fetch_timeout:      'Identity resolution timed out',
@@ -235,11 +252,83 @@
   ];
 
   // ──────────────────────────────────────────────────────────── verify() ────
+  //
+  // Full verification is two half-moons that meet in the middle:
+  //
+  //   Server-side (API)   — signature chain: Ed25519 + ML-DSA-44 over the
+  //                         manifest, DID resolution, DNS anchors, trust
+  //                         registry. The API never sees the document, so
+  //                         it cannot check that the referenced bytes still
+  //                         hash to what the manifest claims.
+  //
+  //   Client-side (here)  — document integrity: fetch the .vrfy to read
+  //                         payload.documentHash, fetch the document
+  //                         bytes, SHA-256 them in the browser, compare.
+  //                         Catches tampering the API cannot see.
+  //
+  // Both must pass for the overall result to be valid.
 
-  function verify(url) {
-    var vrfyUrl = deriveVrfyUrl(resolveUrl(url));
-    if (!vrfyUrl) return Promise.reject(new Error('missing url'));
+  // Strip the leading // comment header from a .vrfy file and parse JSON.
+  function parseVrfyBody(text) {
+    var lines = String(text).split('\n');
+    while (lines.length && /^\s*(\/\/|$)/.test(lines[0])) lines.shift();
+    return JSON.parse(lines.join('\n'));
+  }
 
+  function bytesToHex(buf) {
+    var view = new Uint8Array(buf);
+    var out = '';
+    for (var i = 0; i < view.length; i++) {
+      var h = view[i].toString(16);
+      out += h.length === 1 ? '0' + h : h;
+    }
+    return out;
+  }
+
+  // Derive the document URL from a .vrfy URL by trimming the extension.
+  function stripVrfy(vrfyUrl) {
+    return vrfyUrl.replace(/\.vrfy(\?.*)?$/, '$1');
+  }
+
+  // Fetch the document bytes and SHA-256 them in the browser.
+  function clientSideDocumentCheck(vrfyUrl) {
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) {
+      return Promise.resolve({ ok: null, reason: 'SubtleCrypto unavailable' });
+    }
+    return fetch(vrfyUrl, { credentials: 'omit', cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' fetching .vrfy');
+        return r.text();
+      })
+      .then(function (vrfyText) {
+        var manifest = parseVrfyBody(vrfyText);
+        var expected = manifest && manifest.payload && manifest.payload.documentHash;
+        if (!expected) throw new Error('manifest has no documentHash');
+        var docUrl = stripVrfy(vrfyUrl);
+        return fetch(docUrl, { credentials: 'omit', cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status + ' fetching document');
+            return r.arrayBuffer();
+          })
+          .then(function (bytes) {
+            return window.crypto.subtle.digest('SHA-256', bytes)
+              .then(function (hashBuf) {
+                var actual = bytesToHex(hashBuf);
+                return {
+                  ok: actual.toLowerCase() === String(expected).toLowerCase(),
+                  expected: String(expected),
+                  computed: actual,
+                  fileName: manifest.payload.fileName
+                };
+              });
+          });
+      })
+      .catch(function (err) {
+        return { ok: null, reason: err.message || String(err) };
+      });
+  }
+
+  function callVerifyApi(vrfyUrl) {
     return fetch(API_BASE + '/api/v1/verify-advanced', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -249,7 +338,6 @@
     }).then(function (res) {
       return res.json().then(function (data) {
         if (!res.ok && !('valid' in data)) {
-          // Validation error (422) or similar — no verify payload.
           var msg = 'Verification request failed';
           if (Array.isArray(data.detail)) msg = data.detail.map(function (d) { return d.msg; }).join('; ');
           else if (typeof data.detail === 'string') msg = data.detail;
@@ -259,6 +347,40 @@
         }
         return data;
       });
+    });
+  }
+
+  function verify(url) {
+    var vrfyUrl = deriveVrfyUrl(resolveUrl(url));
+    if (!vrfyUrl) return Promise.reject(new Error('missing url'));
+
+    // Run both halves in parallel.
+    return Promise.all([
+      callVerifyApi(vrfyUrl),
+      clientSideDocumentCheck(vrfyUrl)
+    ]).then(function (pair) {
+      var api = pair[0];
+      var doc = pair[1];
+      api.checks = api.checks || {};
+
+      // Attach the client-side numbers so the UI can show expected vs computed.
+      if (doc.expected) api.expectedHash = doc.expected;
+      if (doc.computed) api.computedHash = doc.computed;
+
+      if (doc.ok === false) {
+        // Hard fail: bytes on the wire do not match what the signer attested to.
+        api.valid = false;
+        api.error = 'document_integrity_failed';
+        api.message = 'The document no longer matches its signed hash. It has been modified since it was signed.';
+        api.checks.document_integrity = false;
+      } else if (doc.ok === true) {
+        api.checks.document_integrity = true;
+      }
+      // doc.ok === null: could not run the client-side check (e.g. CORS,
+      // SubtleCrypto missing, network). Leave the API result unchanged but
+      // expose the reason so the caller can mention the partial result.
+      if (doc.ok === null) api.documentCheckSkipped = doc.reason || 'unavailable';
+      return api;
     });
   }
 
@@ -320,12 +442,8 @@
   }
 
   function addFootLinks(pop, vrfyUrl) {
+    // Empty left slot keeps the close button right-aligned in the footer.
     var left = el('span', null);
-    var learnMore = el('a', null, 'Re-verify on trustdid.ca ↗');
-    learnMore.href = VERIFY_PAGE + '?url=' + encodeURIComponent(vrfyUrl);
-    learnMore.target = '_blank';
-    learnMore.rel = 'noopener';
-    left.appendChild(learnMore);
     pop.__foot.appendChild(left);
 
     var close = el('button', 'tdv-popover__close', '✕');
@@ -335,6 +453,80 @@
       if (pop.parentNode) pop.parentNode.removeChild(pop);
     });
     pop.__foot.appendChild(close);
+  }
+
+  // Map the API's `colour` verdict to one of our palette tokens.
+  function trustColour(colour) {
+    switch (String(colour || '').toLowerCase()) {
+      case 'green':                return 'var(--tdv-pass)';
+      case 'amber': case 'yellow': return 'var(--tdv-warn)';
+      case 'red':                  return 'var(--tdv-fail)';
+      default:                     return 'var(--tdv-muted)';
+    }
+  }
+
+  // "issuer" -> "Issuer", "AUTHENTIC" -> "Authentic", "direct" -> "Direct".
+  function prettyWord(s) {
+    s = String(s || '').replace(/[_-]+/g, ' ').trim();
+    return s.replace(/\w\S*/g, function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    });
+  }
+
+  function hasRichTrust(result) {
+    return !!(result.trust || result.trust_anchor_name || result.headline || result.explanation);
+  }
+
+  // The trust-registry lookup, as returned by the advanced API. `showVerdict`
+  // draws the coloured headline + Authenticity/Binding/Trust triad (used on the
+  // pass card). When false (used on the fail card, where the bytes didn't match)
+  // we show only the registry/authorization facts, so a genuine-but-altered
+  // document never gets a misleading green "trusted" badge.
+  function renderTrustSection(result, showVerdict) {
+    if (!hasRichTrust(result)) return null;
+    var sec = el('div', 'tdv-popover__section');
+
+    if (showVerdict && result.headline) {
+      var hl = el('div', 'tdv-trust__headline');
+      var dot = el('span', 'tdv-trust__dot');
+      dot.style.background = trustColour(result.colour);
+      hl.appendChild(dot);
+      hl.appendChild(el('span', null, result.headline));
+      sec.appendChild(hl);
+    }
+
+    if (showVerdict) {
+      var axes = [
+        ['Authenticity', result.authenticity],
+        ['Binding',      result.binding],
+        ['Trust',        result.trust]
+      ].filter(function (a) { return a[1]; });
+      if (axes.length) {
+        var triad = el('div', 'tdv-trust__axes');
+        axes.forEach(function (a) {
+          var pill = el('span', 'tdv-trust__axis');
+          pill.appendChild(el('span', 'tdv-trust__axis-k', a[0]));
+          pill.appendChild(el('span', 'tdv-trust__axis-v', prettyWord(a[1])));
+          triad.appendChild(pill);
+        });
+        sec.appendChild(triad);
+      }
+    }
+
+    if (result.trust_anchor_name) addField(sec, 'Registry', result.trust_anchor_name);
+    if (result.authorization) {
+      var role = 'Authorized ' + result.authorization;      // "Authorized issuer"
+      if (result.trust_path_type) role += ' · ' + result.trust_path_type;
+      if (typeof result.trust_hops === 'number') {
+        role += ' (' + result.trust_hops + ' hop' + (result.trust_hops === 1 ? '' : 's') + ')';
+      }
+      addField(sec, 'Authorization', role);
+    }
+
+    if (showVerdict && result.explanation) {
+      sec.appendChild(el('div', 'tdv-popover__msg', result.explanation));
+    }
+    return sec;
   }
 
   function renderResult(result, vrfyUrl) {
@@ -347,6 +539,11 @@
     if (result.timestamp) addField(body, 'Signed',  formatTimestamp(result.timestamp));
     if (result.pq_algo)   addField(body, 'PQ algo', result.pq_algo);
 
+    // Trust-registry lookup (headline + Authenticity/Binding/Trust + registry).
+    var trustSection = renderTrustSection(result, true);
+    if (trustSection) body.appendChild(trustSection);
+    var richTrust = hasRichTrust(result);
+
     var checks = result.checks || {};
     var section = el('div', 'tdv-popover__section');
     body.appendChild(section);
@@ -354,10 +551,10 @@
       if (!(k in checks) || checks[k] == null) return;
       var v = checks[k];
       var label = CHECK_LABELS[k] || k;
-      // trust_registry false == "not configured" (neutral), not a hard fail.
-      if (k === 'trust_registry' && v === false) {
-        addCheck(section, null, label, 'not configured');
-        return;
+      // Legacy boolean; the rich trust-registry section above supersedes it.
+      if (k === 'trust_registry') {
+        if (richTrust) return;
+        if (v === false) { addCheck(section, null, label, 'not configured'); return; }
       }
       if (typeof v === 'boolean')       addCheck(section, v, label);
       else if (typeof v === 'string')   addCheck(section, true, label, v);
@@ -380,6 +577,27 @@
 
     if (result.signer)    addField(body, 'Claimed signer', result.signer);
 
+    // Identity facts only — the signer may be a genuine, registered issuer
+    // even when the bytes on this page are not what they signed.
+    var idSection = renderTrustSection(result, false);
+    if (idSection) body.appendChild(idSection);
+
+    // When the document has been modified, show the expected vs. computed
+    // hashes side-by-side — same info the browser extension reports, same
+    // style as a git diff.
+    if (result.expectedHash && result.computedHash) {
+      var hashSection = el('div', 'tdv-popover__section');
+      var expCode = el('code');
+      expCode.textContent = String(result.expectedHash).slice(0, 16) + '…';
+      expCode.title = result.expectedHash;
+      addField(hashSection, 'Expected', expCode);
+      var actCode = el('code');
+      actCode.textContent = String(result.computedHash).slice(0, 16) + '…';
+      actCode.title = result.computedHash;
+      addField(hashSection, 'Computed', actCode);
+      body.appendChild(hashSection);
+    }
+
     var reason = result.message ||
       ERROR_LABELS[result.error] ||
       'This content could not be verified.';
@@ -389,10 +607,14 @@
     if (Object.keys(checks).length) {
       var section = el('div', 'tdv-popover__section');
       body.appendChild(section);
+      var richTrust = hasRichTrust(result);
       CHECK_ORDER.forEach(function (k) {
         if (!(k in checks) || checks[k] == null) return;
         var v = checks[k];
         var label = CHECK_LABELS[k] || k;
+        // Rich trust section already shown above; don't also render the
+        // legacy boolean as a red ✗ (it isn't why verification failed).
+        if (k === 'trust_registry' && richTrust) return;
         if (typeof v === 'boolean') addCheck(section, v, label);
       });
       // surface error as the trailing failed check if no per-check data said so

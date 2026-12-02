@@ -29,6 +29,7 @@
       </button>
       <ul class="nav-links">
         <li><a href="/" class="active">Home</a></li>
+        <li><a href="/gallery/">Documents</a></li>
         <li><a href="demo/valid/">Valid</a></li>
         <li><a href="demo/tampered/">Tampered</a></li>
         <li><a href="how-it-works/">How it works</a></li>
@@ -39,6 +40,28 @@
 
   <header class="hero">
     <div class="container">
+      <aside class="supplier-card" aria-labelledby="supplier-card-title">
+        <div class="supplier-card-kicker">Demo supplier · TrustDID GC Supplier Assurance</div>
+        <h2 id="supplier-card-title">This domain plays the supplier</h2>
+        <p>
+          In the TrustDID GC Supplier Assurance demonstration for the
+          Innovative Solutions Canada Testing Stream, <code>jacqueslatour.ca</code>
+          is the supplier: it signs the invoices it sends to its customer, and the
+          customer checks each one — and the supplier’s standing — in a supplier
+          trust registry, live.
+        </p>
+        <dl class="supplier-facts">
+          <dt>Supplier identity</dt>
+          <dd><code>did:web:jacqueslatour.ca</code></dd>
+          <dt>Listed in</dt>
+          <dd>Demo GC Supplier Trust Registry<br>
+              <code>did:web:gc-suppliers.trust-registry.trustdid.ca</code></dd>
+          <dt>Customer</dt>
+          <dd>TrustDID Solutions Inc. — receives the signed invoices and verifies them</dd>
+        </dl>
+        <a href="https://trustdid.ca" class="supplier-card-link" target="_blank" rel="noopener">About TrustDID ↗</a>
+      </aside>
+
       <div class="eyebrow">A live demonstration</div>
       <h1>You can see this page. Can you trust it?</h1>
       <p class="subtitle">
@@ -59,25 +82,26 @@
       <div class="section-lede">Three pages, three outcomes</div>
       <h2>Seeing the difference in one click</h2>
       <p class="muted" style="max-width:42rem">
-        Below are three versions of the same press release. They look nearly
-        identical. The verify button tells you which one you can actually rely on.
+        Below are three versions of the same services contract. They look nearly
+        identical — but one has had its dollar value quietly altered. The verify
+        button tells you which one you can actually rely on.
       </p>
 
       <div class="pillars">
         <article class="pillar is-pass">
           <span class="pillar-icon" aria-hidden="true">✓</span>
           <h3>Signed &amp; unmodified</h3>
-          <p>A press release delivered exactly as it was published — the
-             signature matches, the signer's identity resolves over DNS,
-             and the content has not been touched since.</p>
+          <p>A $50,000 services contract delivered exactly as it was signed —
+             the signature matches, the signer resolves over DNS and a trust
+             registry, and the content has not been touched since.</p>
           <a href="demo/valid/" class="pillar-action">See the valid page →</a>
         </article>
 
         <article class="pillar is-fail">
           <span class="pillar-icon" aria-hidden="true">✗</span>
           <h3>Tampered after signing</h3>
-          <p>The same press release, but one sentence has been quietly
-             altered after publication. The signature still exists —
+          <p>The same contract, but the value was inflated from $50,000 to
+             $50,000,000 after signing. The signature still exists —
              and verification catches the discrepancy instantly.</p>
           <a href="demo/tampered/" class="pillar-action">See the tampered page →</a>
         </article>

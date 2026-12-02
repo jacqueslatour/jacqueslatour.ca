@@ -1,57 +1,72 @@
-// =========================================================================
-//  TrustDID(TM) -- Digital Document Verification Manifest
-//  Copyright (c) 2026 TrustDID Solutions Inc. All rights reserved.
-//  PATENT PENDING
-// =========================================================================
-//
-//  This .vrfy file is a cryptographic proof of authenticity and integrity
-//  for the accompanying document.
-//
-//  To verify this document, download the TrustDID verification toolkit:
-//
-//      https://trustdid.ca
-//
-//  TrustDID builds cryptographic document authentication and verification
-//  systems that combine Decentralized Identifiers (DIDs), DNS assurance,
-//  and trust registry authorization. Our patent-pending architecture
-//  provides progressive assurance levels -- from cryptographic verification
-//  to multi-channel validation -- enabling organizations to establish
-//  verifiable digital trust without centralized certificate authorities.
-//
-//  Learn more at https://trustdid.ca
-// =========================================================================
 {
+  "_notice": [
+    "=========================================================================",
+    " TrustDID(TM) - Digital Document Verification Manifest",
+    " Copyright (c) 2026 TrustDID Solutions Inc. All rights reserved.",
+    " PATENT PENDING",
+    "=========================================================================",
+    "",
+    " This .vrfy file is a cryptographic proof of authenticity and integrity",
+    " for the accompanying document.",
+    "",
+    " To verify this document, download the TrustDID verification toolkit:",
+    "     https://trustdid.ca",
+    "",
+    " TrustDID builds cryptographic document authentication and verification",
+    " systems that combine Decentralized Identifiers (DIDs), DNS anchoring,",
+    " and trust registry authorization. Our patent-pending architecture",
+    " answers two questions separately - is the document authentic, and is",
+    " the signer trusted - enabling organizations to establish verifiable",
+    " digital trust without centralized certificate authorities.",
+    "",
+    " This notice is informational and is not covered by the signature.",
+    "========================================================================="
+  ],
   "version": "3.0",
   "type": "VerifiableDocumentSignature",
   "did": "did:web:jacqueslatour.ca",
   "payload": {
     "did": "did:web:jacqueslatour.ca",
-    "documentHash": "2411479a465e6b0c9e10c15bb731a87c2ec39fb85787d4f54814c5aa5f69f864",
+    "documentHash": "5042a34a44fa86d8e9451301ab98efe0d186f7698063b12ce5ac606ca1edd865",
     "hashAlgorithm": "SHA-256",
-    "timestamp": "2026-04-21T23:59:47.932006Z",
+    "timestamp": "2026-09-30T00:20:56.264613Z",
     "fileName": "index.html",
-    "fileSize": 5609,
-    "mimeType": "text/html"
+    "fileSize": 7802,
+    "mimeType": "text/html",
+    "reason": "Demo of cool digital trust stuff with verifiable time stamps",
+    "location": "The interweeb"
   },
   "proof": {
     "type": "Ed25519Signature2020",
-    "created": "2026-04-21T23:59:47.932006Z",
+    "created": "2026-09-30T00:20:56.264613Z",
     "verificationMethod": "did:web:jacqueslatour.ca#active",
     "proofPurpose": "assertionMethod",
-    "proofValue": "ZkdqSLzyhFtnxwjEYJezN2xbxALlL1MXDPX/kEmbA0DTMmbl5YUkjwdu4ypB+8m7UymQClePGJTda+iJsFN0AQ=="
+    "proofValue": "8lPnZi50U5XoOmjAVrobhHiTNnCEF7c5dp8wDcp3zuojnSDijZkAbbH4NlJFeAtnfIc81Hbu+T9rR8pXKw8tCg=="
   },
   "manifestProof": {
     "type": "Ed25519Signature2020",
-    "created": "2026-04-21T23:59:47.932006Z",
+    "created": "2026-09-30T00:20:56.264613Z",
     "verificationMethod": "did:web:jacqueslatour.ca#active",
     "proofPurpose": "authentication",
-    "proofValue": "U+LD9FIB8I5h6NudJGl+g3sRK2i/7y/7IfE0AXVi8qgaG9DfijWdLU9Et8zlWqKUvTfy+sTrA4OaultzLz9XAQ=="
+    "proofValue": "Ve0jRpH+rS9pf5duKjCSR/NEeAhTrinrccbTyel/yA5AfecyCuNKF0Pv9WbPTaJw23J3g7ViZKY9/ndq8/FiCg=="
   },
   "pqManifestProof": {
     "type": "MLDSASignature2024",
-    "created": "2026-04-21T23:59:47.932006Z",
+    "created": "2026-09-30T00:20:56.264613Z",
     "verificationMethod": "did:web:jacqueslatour.ca#active-pq",
     "proofPurpose": "authentication",
-    "proofValue": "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"
-  }
+    "proofValue": "fi2RsTtdu4nGYBFxYDlQjmcT8PECyadTrwMuVIhHqtrlPHd0LoAJJdJEKi78jmRyQnweXcQb2YA/2QwXwT5KEjaKNAH6I9yQEt+gmQpFCPN4U2ofWRw2hD6ErDchBCsDfx9GEnmEbziJJ0hBh6hWSbxoYBSvmjDVpKH1AVmaGOq9E1CuGoez9LzCL0TRstCc4L1PKquxer6a2IhiuByfkKI0Ogh93aV4CjuOILEKnzwMfBOmkn2CCdcc6xBYkfmWLabheXxW8isBKSFlGcWqKMSXV8rK7GRj8RLMTTqbWJhV5EAj3a0n/RLokrGeQiWLX8Ux99YPFyraA/DPBmvmqoJN4Qlzo+nSVOIT5vDMK3AfDppYWJReq1BvB8EUM5X+NBCg0Q7dIS3xt+WQmlFIEUV46BAHAAS1rpBcrWJCwij9SJiO6kTi5L5IXNCG871EIGqftRX8CHOUkZPKBdGyY0eGSZJwRWOESWlXHKakQJ5LY9dsZ39UdXgDkZg6tMBIKQ2kF4zKvA92y3EeEkJeWY5SCwH1d6ceVRfDSwI8zWWM87EIFd24OScCHGmPTVwhC/Gmx7aYxGHYH+6Y3lwMaA/Da3QL4kI4iacAVtpk4qIGKcgCqKasOX0Q/XIWZfWty01zYOmlKl8sKLZopJWwniOK8j5QfvVigAHX3DEw8nP88mYU3AbtpDp4zgDbg8yfER+E3cemiFiNXHlRxDCz323cYmhBbR1nbfLB2GCQ0xFGY3isTUAHgKTMU3wWCpzDo6ur9hNwk9rR8WBGsA1AlWm4IMNI1vUgWxTieDk5fXE5qQG0zdGKGwDWcXduRjzoJGzSBPRnKZPcmg0ltnEdvCrhqUAjPladynwd+6/E50sZdNh2Eqz5suGHR0u9kALoavW7Pbe0irvmhI3VVojtXbPztvqIp0sLv/F+vdqINUjkEcz0Aq4/uiiDZ9ONM0aJ9JsA7qzY9YQ6V8CQBecrKtUDgiX9ZKt6FI6dGcOdfRTY29Yl10HBKUcNz7mt/iP29Vask3zh4vimphX0dD1f09QJfnFIPlI+s7AEBgM0iVuCcep2tZ9ND/oxyJ3sSesqnCuZL1L7c5OB44Ib+z1goim6GsZ183ICPwJCIZNJ8nPZFrB3HxmFXglIxLXDiXaKrCHWGWYMtja2ufXvriyGF9ZqXQgtCr0oBeJtuv9ULF+JToR3URd5XL5IeRlCiwqdTqciTRbKNF/NnO27Cqwd9I/ISBvolHp5J0T1FVArPWgFICqCWFcr/jdf+42mnCRcZc32I/93FVLMopwbRUCUSTjmtNvqQDWPRMks03jUe2jMUe0/jcTmyAj/zsXIjiuY2sw6SX8qNFUagsM60tafbojfUcpihqyFt5pdOuehHdDyuCp+bV2xXRZQXh49HXXEvXJkk63DIiW6OxNpyJtBYym5vjEmae6tAyEh+sNoXFfHkXayeTW6vFsPbJOEUPSD8Pxj+2nsOLhZsJORIZGnKmkEsIr5EImZNdz8Iq1hFmgFNtC1WympQQ7n0Zp9B//HQ0PFuarYAxAKNxQVYcxENynPE8N7kOi+AQrjtGpF1hxnZk14L7fx1CQB/+nie9Pefst6MtiX6fyo6ySN64xF/Chj08ogRbqzjLjvUs2BzeUNYFzm6iB5O9pV3/Phs4qSGAkIF905vhVQmtfQKN6L3tK0ZV0nR/9d4kLbfru4ii/yUAk4KPN8clw6aRWv6Rg5Wvq+XkOc5vX3Y7OE0cnw1D9CDSahJ3a4EQyJNJme0EfDsxaLM3T3KDYYrDvpwJJ30smD1AHqWOkfbrAQrvRO2tFSz/W707+XqqtzXfEGQmgZyTtO3KvlTHqPHpTlcKPbYR00zlJ4uO93rgVlGuNjXySYe1M6HVPqXXZ0e53Mg5yG62X1+1LljfXpaFN3opP7zJsvqDSP/IWYNz0z9KS+Cmgs9POncIPSrufT7ys2AgRnZcSM4SOSW839kJYeuTDuudi0mr85I3kXnvtAkNzjAU6951I0tnvKsnhyj2embKj0xm6ruBTNT+BgfgjsASAgzZ/92f+AUOjkgIxaxXiAgyRhfenYT9CBhQH52z8S+G1+a1F/uAVE2irb46TTz5Kixc1TuTMZJwCiKndoeiTJ/KMeAIVhoBQW8nWWN6lXD7Xb6ZKrioTvW5++A669bY4JaE5RWfqlWtId0tj+FbL3MCd3cCDc+1JQ/dsXriULUVGMXMJhx75XhVWnkaofybgYqlG6aMefdPWmpjtc8GIHqtevqX9RQY8lCHw6N8a4p5a5iRVCnfMTw7CposR/hVc6vj6jjPsc7/VBFSFNkSfxA1jyaJpLfpv4GRJO9oyFf75oyNkg/lojBZfNvUPr5YR4bREAbhchmLNr0ys0WcVD5qFAnsREwfhppx0G36MLtQCFoM68l928UT/0fNcTBWMl7QyLuiEJxLmf78SQxus4h7JcNslvShDs3rvbKBAUP3Zbm4Y0RkE3NDTPXPrYtOp4FLmcYzGG4ts4vKumX6OSAUjnLjTIdg0SwnwkDkUZ18lhFpdxyaV/s8p0jui5n6wOMCLSqv8ulWWXpuKpNsOQXVt3ezfXz72rXwnceL3d2DzOluxGPKyiF5Xr+B1ubPtiy/3eZNPJJ+hlvB4WsZySYE0mmlDwuxA1E9nTAlZ7zywyLFhxLbdxnQmto+JtTRdJACVZbOo3fqJ9rCPfi0tlIvYVq1anJ3VpQpS0adJYeCyI+2/N0iGY8tOX4fWYhNfAfCYiFj6HObzBB54EtUGVgPodxqYYPVJmqOcBW15VyfZzuVPBauKmoVOQQI1K+hs/b/CPQbBUVpmoWlqGTF7d41txWDBoheX+Yn+WCOyV89gSbbB04YIJB9y2yV+IahEN7Napzxdln0bo44ZcVERDbHmDW5oNBnLbrPR/xfo/TxRupLt66ccAZAaN8V8oM3qgVHxFu1cs6WfAwpW++wQDtACS66BXC9yZijZxKEkbuNm5tQN7h2wwdpjC12sfNJEhm9TVi5/rACX3DTMughuwveClrDGGCDbmPrZzixN9uuVqrRvPV91iqpotlx2Z2RWHFtwRhX1b1zMqEaw3uSwpjbcs3xgN9MeqEbQnbPDgoGsvWWFiZ3CFh4yfx+HoCxo0RExwf6anrbO03fsRSEpOZHFyf5fI3ev8GRwkJi82OkROUGttb3uUrK+wvuTo7/AAAAAAAAAAAAAAAAAAAAAAAA0bKD8="
+  },
+  "timestampProofs": [
+    {
+      "type": "TrustDIDTimestamp2026",
+      "time": "2026-09-30T00:20:56.308781Z",
+      "nonce": "2As6njgdDKPGVuzCo3rn/w==",
+      "messageImprint": "a9c1f244cd50465aff8c15b443874ba09522ab8af2007209f3b138cd8b863679",
+      "hashAlgorithm": "SHA-256",
+      "verificationMethod": "did:web:tsa.trustdid.ca#ts-active",
+      "proofPurpose": "timestamp",
+      "proofValue": "2ZPZqrX3j4ImxpbSpvpnsdXCAdLZInnPKXLB8Hmdw5iTiOk7Tpy0DOAg0HDMkaoBjMJKGBjFFbfbnRsfRQ1oDw=="
+    }
+  ]
 }
