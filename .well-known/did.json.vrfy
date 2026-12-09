@@ -22,30 +22,38 @@
     " This notice is informational and is not covered by the signature.",
     "========================================================================="
   ],
-  "version": "2.0",
+  "version": "3.0",
   "type": "VerifiableDocumentSignature",
-  "did": "did:web:jacqueslatour.ca",
+  "did": "did:web:trustdid.ca",
   "payload": {
-    "did": "did:web:jacqueslatour.ca",
-    "documentHash": "e1f8f28604e097d02b779ebba0efd82ee1d84aae7aea1eb4ada7567de71aa724",
+    "did": "did:web:trustdid.ca",
+    "documentHash": "61e9eb9c65f1593368fa7fbd5afb4e8bcb6aa888c0f8701ad513a365187cb50b",
     "hashAlgorithm": "SHA-256",
-    "timestamp": "2026-10-28T23:10:07.759404Z",
+    "timestamp": "2026-12-09T18:27:01.537665Z",
     "fileName": "did.json",
-    "fileSize": 3490,
-    "mimeType": "application/json"
+    "fileSize": 4189,
+    "mimeType": "application/json",
+    "reason": "Server-signed DID document"
   },
   "proof": {
     "type": "Ed25519Signature2020",
-    "created": "2026-10-28T23:10:07.759404Z",
-    "verificationMethod": "did:web:jacqueslatour.ca#active",
+    "created": "2026-12-09T18:27:01.537665Z",
+    "verificationMethod": "did:web:trustdid.ca#support",
     "proofPurpose": "assertionMethod",
-    "proofValue": "+avCZn7VwNtlzsTtw74SQdTcL5JTboOdHe9PpQmzXMMCDGh1cNdlz4BzFovt9YQSAwMU+4q1mpJwgRHxKJVdDQ=="
+    "proofValue": "4HPDAlD6T5kVilW90clQIDBxst3f/9W3DGUEzxXAeVMxuabcqt9SBvGdmECXdQsmHPgGEhdVcMfP7rNpxjIgBg=="
   },
   "manifestProof": {
     "type": "Ed25519Signature2020",
-    "created": "2026-10-28T23:10:07.759404Z",
-    "verificationMethod": "did:web:jacqueslatour.ca#active",
+    "created": "2026-12-09T18:27:01.537665Z",
+    "verificationMethod": "did:web:trustdid.ca#support",
     "proofPurpose": "authentication",
-    "proofValue": "03w9OQrCviv3lRW8CQLy2++4GJ3Kqi+rdGoxNwe2RnrmI+F56L7aJy/JdH2yH783q8Klhl8igK2eITaWEVqXBQ=="
+    "proofValue": "TImcMT852dqaDlurH4seSp1MpCWljjYP/4pN3eot3v058DnPwBqxU24NaI7AVs+dN3EeD+F+E7vzMgaI9npYDA=="
+  },
+  "pqManifestProof": {
+    "type": "MLDSASignature2024",
+    "created": "2026-12-09T18:27:01.537665Z",
+    "verificationMethod": "did:web:trustdid.ca#support-pq",
+    "proofPurpose": "authentication",
+    "proofValue": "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"
   }
 }

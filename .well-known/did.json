@@ -3,7 +3,8 @@
     "https://www.w3.org/ns/did/v1",
     "https://w3id.org/security/suites/ed25519-2020/v1",
     "https://w3id.org/security/suites/x25519-2020/v1",
-    "https://w3id.org/security/suites/multikey-2021/v1"
+    "https://w3id.org/security/suites/multikey-2021/v1",
+    "https://w3id.org/security/jwk/v1"
   ],
   "id": "did:web:jacqueslatour.ca",
   "verificationMethod": [
@@ -27,6 +28,19 @@
       "controller": "did:web:jacqueslatour.ca",
       "publicKeyMultibase": "z6LSpJNp8fD7D8Qn46WnBd6jzk34PkBPth3M3DMwCxQxgZZb",
       "created": "2026-09-09T02:37:17Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca#gx",
+      "type": "JsonWebKey",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "0f5nrFgX9nT0bJ7nkaGFmgzx_Oclr-polKyxlvmoFI4",
+        "y": "cknndFbO8v5Noecrdz0prDuifBdvg_Bx2w84zbXVdR8",
+        "alg": "ES256",
+        "x5u": "https://jacqueslatour.ca/.well-known/gaia-x/x509CertificateChain.pem"
+      }
     }
   ],
   "authentication": [
@@ -35,7 +49,8 @@
   ],
   "assertionMethod": [
     "did:web:jacqueslatour.ca#active",
-    "did:web:jacqueslatour.ca#active-pq"
+    "did:web:jacqueslatour.ca#active-pq",
+    "did:web:jacqueslatour.ca#gx"
   ],
   "keyAgreement": [
     "did:web:jacqueslatour.ca#active-encrypt"
