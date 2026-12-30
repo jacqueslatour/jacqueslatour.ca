@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1",
+    "https://w3id.org/security/suites/x25519-2020/v1",
+    "https://w3id.org/security/suites/multikey-2021/v1"
+  ],
+  "id": "did:web:jacqueslatour.ca:public:bobino",
+  "verificationMethod": [
+    {
+      "id": "did:web:jacqueslatour.ca:public:bobino#bobino",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6MkpzBrqevn9s7rtndjMHtrCxm1UdZqqXwKtZJkRwpHSh1c",
+      "created": "2026-11-09T15:41:05Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:bobino#bobino-pq",
+      "type": "Multikey",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z4sdZqFPH8qHqX7NpSJPmUTRypfKV7kibUhTM7xU4kJ3xXQ8tqCzCbwNPXVhKQqvEQTk4WSccV2ACkF1Ujix1WCxCVGzLRuSFcfp8W3sFqPMqhPsPcHJrTi4BYZPsr6C4MCi6MhHEKLSkcL2owb3PNBYGwuvLTF1Wje1ZqsWZy4LmeeEaLn4UyrQFUfzjZBmRREyWP9UTt3NHK8J6iKetXM9T8PiEuh4EueiZDN7EGYGGdvyn12esbrjcgJLpkgqvxbbGrxnDXCYwHacVN3NY9iGybegcBodwavo5ahH4qfvQcFHoogJ8geZoquUtbgZwSJa6bj7qHSwDPJqCzkDHubjp4sqfZYC2CN9SFZczmkvfPAFi8jrYwFHQcCeLgWbHdwdBYCFdLggBnBSfQxAhiR1huQ5uiCpMiMWVxNaVCAFmywzhnmFvdSbwzxvNQRKrUobQKfiuVCC9sqRUr5Q5ho2z4uTYuRNfJcTVQAnEtGHZ6EXNrn2GL76zzyDiLp7d4FoDnyGyT6KHyGwp97euFWQtdeqYCKPiNA8anLBoisejEbsTE4wh6p2dTW7qejURSjKvops7ezJuLPCtoLvNRkmpQaAevBV5w2ziBta6RXtdyseokjcqyPqZsNpn1ih8LWakYywASmnZ4CRYVVy8GtNBkL8cDPBptNC2HY3KRUvJP91TvXMevjqCpKnPQ63dNPXgPhpqrNLoaAjoQQSmzvdggVRhcfZHK8qdxpUR8QfAwQcHPTkL2M8ZUkJUXk1MoQTuZWyNRsZYDL9cntkixna7C6bbnfpPCuc8WRwBXVMxgt56wfho7PBke4xJ4VM2y5HSMp3TFm2F7NMFLxT1yxnSDNCVbGj8Kr16TkwbXZpbmcAjdEfhQuWqRiknL4GJYvWrdttDFyZJkpH2BPPrW8uAA476JURuZpinzAaBxB5zfoTjewxd2HiNsvbYULChSbWqyxgBQzCz4YxZoEhRa7q3qczV2E5S76u6R7TqPERZ2gQ2c34pJktFV9QNRoD2hPtUjap4LgWd5zBfxXPNBuQN3AMYtfhC1KWTikFE6gGAkPAfdrwVxwgmQ3mWjhtpGFHokYNdZjarXthnzYSxjmkcx27BYPDJUE5yki8N5SD4hpsCVSdPRMHaZYiCXpqtBoUHvSQ8w1vL6QW2hd9JqhjdbXYEVEwB1jcjtwRRKQXFxhtJKVq6DPVrQ7TmebokZiHnU5Sw9c7rZL9kvyDtXupbXEpvWHm7GG1mvRdiPz9fJ2GTuFbzEaMFYsoYhcjZed47jVuVEgwQDXhQoiAX6j6yyLF8zSHNyYh2i2kDQxrQDeg8KZymcg2fYc2iVmpFcSWePwetHGSfhKWCMCiVd29ChbojmVm6u9Q7GihwaNumAKK3fxzmksLE4aPhjeseYpPX8YTDriWhsEsDeGoaUgU9hDD1tMTPN5Aber6GjGqxX3qP24R95J5oPpVjN9DwBSMofqxjYjq4ih9MURjcfqqLLSxBMuZz2W4mP3ky45ipz2xxBpSuZtHHUvVnUTUtLRjdqxoWKTNArEqY5mJqWhC6USQGa1ezNb5fhuzReDHoh7KQnqLojMfR5aQt5Zv4RKiooLEXGEgP255SUv3oGjYq2FWYh7HZdBdq9qps7YDZaQP718rwLjRJvQ2YohNewbsvwKDavghuuRkAgurVqTGHXhL9fHFXhuHWH9WGKb6eDJ75VUU1gyvqthUFXaL4DER25ZA7n5YrEZHMSf6qcHzfyoq9e2t4XPuTP2htQyFAZNBvKjqeWenePNGLHchy2ou",
+      "created": "2026-11-09T15:41:05Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:bobino#bobino-encrypt",
+      "type": "X25519KeyAgreementKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6LSjNScGGeafNpZkJuL73Lda5miCaLLeYmjyC8oH181ToPk",
+      "created": "2026-11-09T15:41:05Z"
+    }
+  ],
+  "authentication": [
+    "did:web:jacqueslatour.ca:public:bobino#bobino",
+    "did:web:jacqueslatour.ca:public:bobino#bobino-pq"
+  ],
+  "assertionMethod": [
+    "did:web:jacqueslatour.ca:public:bobino#bobino",
+    "did:web:jacqueslatour.ca:public:bobino#bobino-pq"
+  ],
+  "keyAgreement": [
+    "did:web:jacqueslatour.ca:public:bobino#bobino-encrypt"
+  ]
+}

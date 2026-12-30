@@ -1,0 +1,51 @@
+{
+  "_notice": [
+    "=========================================================================",
+    " TrustDID(TM) - Digital Document Verification Manifest",
+    " Copyright (c) 2026 TrustDID Solutions Inc. All rights reserved.",
+    " PATENT PENDING",
+    "=========================================================================",
+    "",
+    " This .vrfy file is a cryptographic proof of authenticity and integrity",
+    " for the accompanying document.",
+    "",
+    " To verify this document, download the TrustDID verification toolkit:",
+    "     https://trustdid.ca",
+    "",
+    " TrustDID builds cryptographic document authentication and verification",
+    " systems that combine Decentralized Identifiers (DIDs), DNS anchoring,",
+    " and trust registry authorization. Our patent-pending architecture",
+    " answers two questions separately - is the document authentic, and is",
+    " the signer trusted - enabling organizations to establish verifiable",
+    " digital trust without centralized certificate authorities.",
+    "",
+    " This notice is informational and is not covered by the signature.",
+    "========================================================================="
+  ],
+  "version": "2.0",
+  "type": "VerifiableDocumentSignature",
+  "did": "did:web:jacqueslatour.ca:public:bob",
+  "payload": {
+    "did": "did:web:jacqueslatour.ca:public:bob",
+    "documentHash": "9c8263fefeda9bdbce5dc20268b21691c2899b1ded2322975bceb361fc019c68",
+    "hashAlgorithm": "SHA-256",
+    "timestamp": "2026-11-07T13:45:00.559105Z",
+    "fileName": "did.json",
+    "fileSize": 3210,
+    "mimeType": "application/json"
+  },
+  "proof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-11-07T13:45:00.559105Z",
+    "verificationMethod": "did:web:jacqueslatour.ca:public:bob#bob",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "72YcDUVqNdznwtTFyqxMi+YlgVZ9q56l6e4I87JuIZYZ81rq6M/kkmssrkovIy1ur24OA2tjgmxrQ090labMCA=="
+  },
+  "manifestProof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-11-07T13:45:00.559105Z",
+    "verificationMethod": "did:web:jacqueslatour.ca:public:bob#bob",
+    "proofPurpose": "authentication",
+    "proofValue": "OqjXRJFS/k2/1v1CejVziswMhFJTboZI+evoQgl9KoF7SizdJKuMd+QkuGVdE4Z4k6mhxnaiOeZJK2z+PBzgCg=="
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "_notice": [
+    "=========================================================================",
+    " TrustDID(TM) - Digital Document Verification Manifest",
+    " Copyright (c) 2026 TrustDID Solutions Inc. All rights reserved.",
+    " PATENT PENDING",
+    "=========================================================================",
+    "",
+    " This .vrfy file is a cryptographic proof of authenticity and integrity",
+    " for the accompanying document.",
+    "",
+    " To verify this document, download the TrustDID verification toolkit:",
+    "     https://trustdid.ca",
+    "",
+    " TrustDID builds cryptographic document authentication and verification",
+    " systems that combine Decentralized Identifiers (DIDs), DNS anchoring,",
+    " and trust registry authorization. Our patent-pending architecture",
+    " answers two questions separately - is the document authentic, and is",
+    " the signer trusted - enabling organizations to establish verifiable",
+    " digital trust without centralized certificate authorities.",
+    "",
+    " This notice is informational and is not covered by the signature.",
+    "========================================================================="
+  ],
+  "version": "2.0",
+  "type": "VerifiableDocumentSignature",
+  "did": "did:web:jacqueslatour.ca:public:bobino",
+  "payload": {
+    "did": "did:web:jacqueslatour.ca:public:bobino",
+    "documentHash": "82f3eb26ab2cae8c65f7e0243e6c16a51ba4852f8db252fdb77a61c9464ed7f2",
+    "hashAlgorithm": "SHA-256",
+    "timestamp": "2026-11-09T15:41:05.190876Z",
+    "fileName": "did.json",
+    "fileSize": 3261,
+    "mimeType": "application/json"
+  },
+  "proof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-11-09T15:41:05.190876Z",
+    "verificationMethod": "did:web:jacqueslatour.ca:public:bobino#bobino",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "VNDNX+7ICi7lGHkWMbRE+Nti0Mi6DU/GlkUmv1BISC1SnBGEtV+5562Ixq9D95K9w89P6RxBqElTExg9dnyzCw=="
+  },
+  "manifestProof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-11-09T15:41:05.190876Z",
+    "verificationMethod": "did:web:jacqueslatour.ca:public:bobino#bobino",
+    "proofPurpose": "authentication",
+    "proofValue": "ZVbfUaFc2wiCHMbQxVK9UZKmkf9xEamWBPAnD2U/oO1gKQED25gLpCtJv2gsu30fKWNIaB03qvG1HRKs609iBQ=="
+  }
+}

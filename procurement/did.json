@@ -1,0 +1,69 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1",
+    "https://w3id.org/security/suites/x25519-2020/v1",
+    "https://w3id.org/security/suites/multikey-2021/v1"
+  ],
+  "id": "did:web:jacqueslatour.ca:public:procurement",
+  "verificationMethod": [
+    {
+      "id": "did:web:jacqueslatour.ca:public:procurement#procurement",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6Mkmoqy8fE3dutZzXkZ3wNMaSbcDzXQ95TH8ErPVthVFFF9",
+      "created": "2026-11-06T18:11:03Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:procurement#procurement-pq",
+      "type": "Multikey",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z4sdptYwpUqNSPJrdSuk1fB6hJaHzKXRbLAFnSktcRgSzX2yMyKrqQTHPgh9QQxsdvQ2UouNNN5ne1GqYXXN5WhJ26WSWsEGcJuP4gSGmkG8jdtigYkJE6jmJ6Tpa3ZvS6n2kgbtNCQZSQ2NaHuRVJonJQ57kttnhCu4fnux2YxHDAf7PnidoSHDrhRqk5onhqvnAhwxuuhMorFrQsrFYjS4em7CpLS49RZqw2ThoLnsFvNjz9BP68BBZfJKWnThVfjCax4momiWYeUW9kqKkpuu2tVWStvbWSyc7h3t3z3B69cJS2kp43EMbcTo6Gs8WPXgCuGtxtoLn6MJ7aD4YhmEg5wbxF9ow9djVCBr55qU3udjSLDu7AZuqdfHCsdtxYjJsv5jM2WDUHsgh33tXYKGzNM7MU37NxeBCQrUHEQBVDAqNCoJUjFEi6r9jhSjuTM8jJ4pYcj2pUUGrQuHFBUu2w31mcBNTjTJfputJdpPU8kUwLTw2bqcKbTiWKyD38Z1fyVvQ5nN1ZEy55DH4HUyoW7k2GaQGB33kjjwXpNhvZzd34qvQ7dW6a7gPMLUk99geqKGbtMkLhCqNXFSQGnPXtdVoDS6Vt1acBBMVVXDou2KKzxGEADNTadPFeow6RpqonzaSnSzBNJjJkH7yD8H79RXpfd9Esg43BZE5zcqwcx2yLLbVdFKS6KDTHRK4Np1GEsNvW3tGxk4QjwZywupw4eCKYfADxWhMbuMUw7FMdranRa2FRaj4agv7gWF5qLHLV7Vqzi74JAAjEhhPzLhUePYPEiKF89Guv3VfLStD8tHG7cHSJ37CV1YL1ctDqCuAtrJdUEU6YWuAYx86mQ5xrWEn2m58Lz5TPGPAebUhMnce8VEhWQvPavfAmarBvzwWQQBTAgADwPWBqtGRceuQT3cLtSvsUMQJR98uweXqUnKWCJb2LwgoEGEZNsQSi6VwtiP1qTgHpWBRVug624QiqYxet6FbFPKVtdeNfBeyCDxS4T3kxFTpEMQ3ov4u9XPR36XrvEgFtJTSdoHhxQNk6fwVkjeFxoaAPyxrieZNFqsiA74juQ5JC29CWT162AwQaJyrfzyuJKSuRsaV2K7MqDsnJjtzFxNdzF44WgTAYztWp1KMWFz9jgnMR4PHehRveGRroeFZVQ85Yw8XJj7ri6ZB6PS2yg5xatjgfFPA7xYZ7xMsUYxYmiXf3zgBJuKi7sHg5yepB6HoxZ82VmcdMYG9SnxJrJ3LU8Fe8MtacnEG7f3xibwMbs8wESAqvAd75TyYYKPfheX11RuYSzQEJmarE3zwhsQyXcnc1yDC89B1Vai9gwDK2FjqcnkKu4zW7qu1LJ8bxuCQMLkeQRQHoo9JVsWLqUaHcBDhBr1TU7YAsVapCXmLmBjborNkqMZfXLtUt96ojXceoWoTaThvdDchjL3YGSh71Vjt16VT8voGjoZZxVeCf4qy6nshWFYqs6npW9Pm9sSiMiG5aNoQ7LXJwf83FMnL2YFMLj2Sjv639FjNX4YCsubP9SPmr4o6tkCprokfsHsBmh5xuf255WSWtSTXtnNRkQtWZPht2n8D1o5RHtj5GoPJsKGd5thTfFsXMQnjnHWefmvagRruPEST4zWKbYtj6HdKmzyGx9ZaDrcsYCr6AjWeW36hSRMq8YqRmr7BgE579AFbSovRRQeup5GmLfSChnY1J6m8qfPz86ZYVz7aKxuK5FASVJNHvqQmb1fWnQX8zRTF9ydmjvFkNgZNDU8UKqz9qQkwSeLTz7Wjdjuw6Z1C9ykEiZe",
+      "created": "2026-11-06T18:11:03Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:procurement#procurement-encrypt",
+      "type": "X25519KeyAgreementKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6LSdhUw8ptP5wVgZjcieK3g16oUTXCyqAYQ2uryp2PV1cky",
+      "created": "2026-11-06T18:11:03Z"
+    }
+  ],
+  "authentication": [
+    "did:web:jacqueslatour.ca:public:procurement#procurement",
+    "did:web:jacqueslatour.ca:public:procurement#procurement-pq"
+  ],
+  "assertionMethod": [
+    "did:web:jacqueslatour.ca:public:procurement#procurement",
+    "did:web:jacqueslatour.ca:public:procurement#procurement-pq"
+  ],
+  "keyAgreement": [
+    "did:web:jacqueslatour.ca:public:procurement#procurement-encrypt"
+  ],
+  "keyHistory": [
+    {
+      "id": "did:web:jacqueslatour.ca:public:procurement#procurement",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6Mkry7pruUJL2GQwxGFjkyB6LPtdqhsnCzXiqgAtsiAUDQb",
+      "created": "2026-11-06T16:34:03Z",
+      "deactivated": "2026-11-06T18:11:03Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:procurement#procurement-pq",
+      "type": "Multikey",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z4sdkv1G7cr24BcgvMtJDEdSMuyn1ESjPcug8q4kbFqZhMQq5e6xqQfTZEQzzasGvfQ9Jz6aHWCbDkQsHmXX96qWYXq5YrrM9F25rX5oXb345XqMwkf5Vu48pD474WnPYn9rvPkNttMkiPX17FLutHeos9jpfC63LUEqd4oG4EwmRuygWZ7M5PQJAzi94Jdg9G5TDR8GkBva8XvRvhazBR6LDX9m25LixgkeBYW4P1FkSQ6Q9AoJd87gv1SQ1gNfmBqA8bUxpJ5XajFJJuh3geg8tA4eGEfnJN7K5LCWdZU6jhpXX1A9oMkz6GQ8tNrEcAxoFJxaeCS8yCKjmMFw2G4LyhH9fZc8vRJk6vY2mXKjX5nkYCyxajNuvNc22YTQGusogkTsuTb2jnghwfkF29fJqQwAbFZBykKhQEcFRxorhq7EVUddx5xaJ2U7nuies49irtMqsC5AC1BqfcPzFwhqAv1pKkCoJxieCTvVpe4Wj7LVpKt5K2qhVR5fh7vZAN2TCSuKzx83byAuTtQykcX9Y6ymM7jxd8DE5LkrK1uWdqReMv17ZZL3Ta8At1eXz1r3VqhL2tMJ4pRXvFNhjuQqMstpcykyZVnawPrRpym7rV7337S6fhH9guekyKQQg67MRA9CuWQpxCwkrq4bWYeA2Ki1SL6kP8C8zVNcBFfipm2U9G5sgBRij41Lwg6crodmVTXacTRxB5hMS2kcf4qd62RB6trcToWh55V6ZihU1aM8SZEx64tcdr3FY2gURQtiUqdyzZkp9Bdt3sHFnYgs7bS2rTZk5XjFW7uP739zYAFbDTtz2uFyMyA32b4RiPx2kCsHePTfeMq1QcwX652DsQ1JMzivx3FwMdsXbTpjcaU2if3FmZQHCUeREuT9BEcEBxP1vhu7xhpgoaZaZLjspa6DKms7beTy7uUBALni3bkbAUztWSYuFKDiUDCYu2qA78wQ6JR4gW5VFbeAWbTZEt73nf21PPsiHU6x6S4J2uCftNnZnQFyDhVStwXEo9215udCJoyGwZJMHg7tSd75zPjUo8KyYwew6VGS8ime5NFJJA7oT4VFJyHL7DTPVwsktXcaWKpWT8ohBhywL8bLXaVQbtJBhZ22tgW3jtaghW42qSjxPUwUvueRPbmHQSaV6fqMHtj63EqFC4BmckXrsXbs8zdbFqhrZS9mEUk9SBTiwivxnxXPDTda3jVPVREXtGf1cqLVikfMrYsXpbPF89eN7yBjzRJ62fijVxiQqZhhzSRUfyEnMwwpE3X5htXgxoY89r7imzBzfB4fnsA9yyqNrMEtPiBoVuQbsRpNLs5o5u6teGbonYXYDXR1CnVXKGDfce76y1fYfBMD1hfn8jcPwNHchvBuC99XeGdw2Y7gjm1Ur3Ujnv9DXPpe3VnSBL9cKbo9svn89FYW4EEiWHU7dxnzpactJx2EaeVhw3ADyPfybo3TuTfMu8tJc1shhLJ25kJTZEwgUyCCT72LZXNkkBMgnbwkRohimFEQsWxm7oo6k116PoKSDjs7AWHrsaWSyiCaJZwaoWsUsnnKQi3rg7QsTAEsKes91VkC6CVx6R3zUi92wiaUYm3DRAEAGEuzngNFeSeYpVgDBT7xJLnpDefHh2VzcBsLbLgFKu7vLtB6xpryosn4vXmppLHeykN2tZP6Co9tvcVSU5ofdHbpkEJUwRvcWtQcQe8J3pQUjHpUoPnqK1nfimM4ETB5jQYt1QWBpNxGQH4gQDnedetR1tyytnFZnkPgrVjXUiVbbhZZx6PwNAK552Ly7xDe",
+      "created": "2026-11-06T16:34:03Z",
+      "deactivated": "2026-11-06T18:11:03Z"
+    },
+    {
+      "id": "did:web:jacqueslatour.ca:public:procurement#procurement-encrypt",
+      "type": "X25519KeyAgreementKey2020",
+      "controller": "did:web:jacqueslatour.ca",
+      "publicKeyMultibase": "z6LSkFbUKjD7UshN3f2pB4Z8QDYxZj54UsQZmxNGitqGRPAz",
+      "created": "2026-11-06T16:34:03Z",
+      "deactivated": "2026-11-06T18:11:03Z"
+    }
+  ]
+}
